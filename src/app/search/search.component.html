@@ -174,10 +174,10 @@
                                 <input style="display:none" type ="text" name="imageUrl" value={{z.strMealThumb}}>                            
                                 <input style="display:none" type ="text" name="apiId" value={{z.idMeal}}>                            
   
-                              <button *ngIf="is_login == 1" type="submit" class="mdl-button mdl-js-button mdl-button--raised mdl-button--colored">
+                              <button *ngIf="is_login == '1'" type="submit" class="mdl-button mdl-js-button mdl-button--raised mdl-button--colored">
                                      ADD BOOKMARK
                                     </button>
-                                <button *ngIf="is_login == 0" type="submit" class="mdl-button mdl-js-button mdl-button--raised mdl-button--colored" disabled>
+                                <button *ngIf="is_login == '0'" type="submit" class="mdl-button mdl-js-button mdl-button--raised mdl-button--colored" disabled>
                                                 ADD BOOKMARK
                                                </button>
                                 </form>

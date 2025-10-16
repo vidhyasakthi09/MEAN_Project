@@ -56,36 +56,33 @@ var UserSchema = new mongoose.Schema({
 });
 
 //authenticate input against database
-UserSchema.statics.authenticate = function (email, password, callback) {
-  User.findOne({ email: email })
-    .exec(function (err, user) {
-      if (err) {
-        return callback(err)
-      } else if (!user) {
-        var err = new Error('User not found.');
-        err.status = 401;
-        return callback(err);
-      }
-      bcrypt.compare(password, user.password, function (err, result) {
-        if (result === true) {
-          return callback(null, user);
-        } else {
-          return callback();
-        }
-      })
-    });
+UserSchema.statics.authenticate = async function (email, password) {
+  try {
+    const user = await User.findOne({ email: email });
+    if (!user) {
+      return null;
+    }
+    const result = await bcrypt.compare(password, user.password);
+    if (result === true) {
+      return user;
+    } else {
+      return null;
+    }
+  } catch (err) {
+    throw err;
+  }
 }
 
 //hashing a password before saving it to the database
-UserSchema.pre('save', function (next) {
+UserSchema.pre('save', async function (next) {
   var user = this;
-  bcrypt.hash(user.password, 10, function (err, hash) {
-    if (err) {
-      return next(err);
-    }
+  try {
+    const hash = await bcrypt.hash(user.password, 10);
     user.password = hash;
     next();
-  })
+  } catch (err) {
+    return next(err);
+  }
 });
 
 

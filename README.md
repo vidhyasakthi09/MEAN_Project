@@ -1,28 +1,94 @@
-# Web-Design Final Project
+# Food Recipe MEAN Stack Application
 
-### Installation
-* Run the command to install node modules --> npm install   
-* Then run this command --> ng serve
-* Choose any available server from the terminal to run/view web page
-* Navigate to `http://localhost:4200/`
+A full-stack web application built with MongoDB, Express.js, Angular 18, and Node.js for browsing and bookmarking food recipes.
 
-### Installing the MongoDB Server
-* Open the api module in different window.
-* Then run the command to install node modules --> npm install.
-* After installing the node modules then run this command --> npm run start.
-* After the above command is executed then the server is connected to Database.
-* Navigate to `http://localhost:3000/`
+## 🚀 Quick Start
 
-### Built with
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 1.6.4.
+### Start Both Servers with One Command
 
-### Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
-
-### Authors
-```
-Rajashree Naik
+```bash
+npm start
 ```
 
+This will start both the backend (port 3000) and frontend (port 4200) servers simultaneously with color-coded output.
 
+### Alternative Commands
+
+**Frontend only:**
+```bash
+npm run start:frontend
+```
+
+**Backend only:**
+```bash
+npm run start:backend
+```
+
+**Using the shell script:**
+```bash
+./start.sh
+```
+
+## 📋 Access the Application
+
+- **Frontend:** http://localhost:4200
+- **Backend API:** http://localhost:3000
+
+## �� Sample Login Credentials
+
+- **Email:** test@example.com
+- **Username:** testuser
+- **Password:** testpass123
+
+## 🛠️ Available Scripts
+
+- `npm start` - Start both frontend and backend servers
+- `npm run start:frontend` - Start only the Angular frontend
+- `npm run start:backend` - Start only the Express backend
+- `npm run start:dev` - Start using shell script
+- `npm run build` - Build the Angular app for production
+- `npm test` - Run tests
+
+## �� Tech Stack
+
+- **Frontend:** Angular 18, Material Design Lite, Bootstrap
+- **Backend:** Node.js, Express.js, MongoDB, Mongoose
+- **Authentication:** bcrypt, express-session
+- **API:** TheMealDB API for recipe data
+
+## ⚙️ Setup
+
+1. **Install dependencies:**
+   ```bash
+   npm install
+   cd api && npm install && cd ..
+   ```
+
+2. **Start MongoDB** (ensure MongoDB is running)
+
+3. **Run the application:**
+   ```bash
+   npm start
+   ```
+
+## 🎯 Features
+
+- User registration and authentication
+- Browse recipes by category
+- Search for recipes
+- View detailed recipe instructions
+- Bookmark favorite recipes
+- User profile management
+
+## 📝 Important: Enable Bookmark Feature
+
+After logging in, open browser console (F12) and run:
+```javascript
+sessionStorage.setItem('user_id', 'logged_in');
+sessionStorage.setItem('username', 'your_username');
+location.reload();
+```
+
+---
+
+Built with ❤️ using the MEAN Stack

@@ -11,11 +11,11 @@
                     <a href="/search">
           <label class="mdl-button mdl-js-button mdl-button--icon"
                  for="fixed-header-drawer-exp">
-            <i (click)="onClickMe()" (click)="viewSearch(Search.value)" class="material-icons">search</i>
+            <i (click)="onClickMe()" (click)="viewSearch(search)" class="material-icons">search</i>
           </label>
         </a>
 
-        <div *ngIf="is_login == 1" id="user" class="material-icons mdl-badge mdl-badge--overlap" data-badge="♥">account_box</div>
+        <div *ngIf="is_login == '1'" id="user" class="material-icons mdl-badge mdl-badge--overlap" data-badge="♥">account_box</div>
         
         <ul class="mdl-menu mdl-menu--bottom-right mdl-js-menu mdl-js-ripple-effect"
         for="user">
@@ -50,13 +50,13 @@
           <nav class="mdl-navigation">
             <a class="mdl-navigation__link" href="/welcome">Home</a>
             <!--If not in login statue you will see these in bav-bar-->
-            <a *ngIf="is_login == 0"class="mdl-navigation__link" href="/register">Register</a>
-            <a *ngIf="is_login == 0"class="mdl-navigation__link" href="/login">LogIn</a>
+            <a *ngIf="is_login == '0'"class="mdl-navigation__link" href="/register">Register</a>
+            <a *ngIf="is_login == '0'"class="mdl-navigation__link" href="/login">LogIn</a>
              <!--If in login statue you will see these in bav-bar-->
-            <a *ngIf="is_login == 1"class="mdl-navigation__link" href="/profile">Profile</a>
-            <a *ngIf="is_login == 1"class="mdl-navigation__link" href="/bookmarkwall">Bookmark Wall</a>
-            <a *ngIf="is_login == 1"class="mdl-navigation__link" href="/edit">Edit Profile</a>
-            <a *ngIf="is_login == 1"class="mdl-navigation__link" href="http://localhost:3000/logout" (click)="logout()">Logout</a>
+            <a *ngIf="is_login == '1'"class="mdl-navigation__link" href="/profile">Profile</a>
+            <a *ngIf="is_login == '1'"class="mdl-navigation__link" href="/bookmarkwall">Bookmark Wall</a>
+            <a *ngIf="is_login == '1'"class="mdl-navigation__link" href="/edit">Edit Profile</a>
+            <a *ngIf="is_login == '1'"class="mdl-navigation__link" href="http://localhost:3000/logout" (click)="logout()">Logout</a>
             <a class="mdl-navigation__link" href="/aboutme">About Us</a>
           </nav>
         </div>
@@ -194,10 +194,10 @@
                                 <input style="display:none" type ="text" name="imageUrl" value={{z.strMealThumb}}>                            
                                 <input style="display:none" type ="text" name="apiId" value={{z.idMeal}}>                                  
                                <!--If not in login statue you will not get the bookmark function-->
-                              <button *ngIf="is_login == 1" type="submit" class="mdl-button mdl-js-button mdl-button--raised mdl-button--colored">
+                              <button *ngIf="is_login == '1'" type="submit" class="mdl-button mdl-js-button mdl-button--raised mdl-button--colored">
                                      ADD BOOKMARK
                                     </button>
-                                <button *ngIf="is_login == 0" type="submit" class="mdl-button mdl-js-button mdl-button--raised mdl-button--colored" disabled>
+                                <button *ngIf="is_login == '0'" type="submit" class="mdl-button mdl-js-button mdl-button--raised mdl-button--colored" disabled>
                                                 ADD BOOKMARK
                                                </button>
                             </form>

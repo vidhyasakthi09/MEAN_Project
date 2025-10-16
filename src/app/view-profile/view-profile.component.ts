@@ -1,8 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import {Http, Response} from '@angular/http';
+import { HttpClient } from '@angular/common/http';
 import { RouterModule, Routes, ActivatedRoute, Params, Router } from '@angular/router';
 import { FormGroup, FormControl, FormArray, Validators } from '@angular/forms';
-import 'rxjs/add/operator/map'
 
 
 @Component({
@@ -14,15 +13,15 @@ export class ViewProfileComponent implements OnInit {
 
     user :  any = {};
 
-    id: number;
+    id: number = 0;
   editMode = false;
-  recipeForm: FormGroup;
+  recipeForm!: FormGroup;
 
    public fetchUsers() {
-    return this.http.get("http://localhost:3000/profile").map((res: Response) => res.json())
+    return this.http.get("http://localhost:3000/profile", { withCredentials: true })
 }
 
-  constructor(private http: Http, private route: ActivatedRoute,
+  constructor(private http: HttpClient, private route: ActivatedRoute,
     private router: Router) {
     this.getUser();
   }
